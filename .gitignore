@@ -32,3 +32,4 @@ build/
 ### VS Code ###
 .vscode/
 .env
+k8s/01-secret.yaml
