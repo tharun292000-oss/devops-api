@@ -21,7 +21,7 @@ pipeline {
         stage('SonarQube Scan') {
             steps {
                 withSonarQubeEnv('sonarqube') {
-                    sh 'mvn -B sonar:sonar -Dsonar.projectKey=devops-api -Dsonar.projectName=devops-api'
+                    sh 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar -Dsonar.projectKey=devops-api -Dsonar.projectName=devops-api'
                 }
             }
         }
