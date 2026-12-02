@@ -18,6 +18,20 @@ pipeline {
                 sh 'mvn -B clean package'
             }
         }
+        stage('SonarQube Scan') {
+            steps {
+                withSonarQubeEnv('sonarqube') {
+                    sh 'mvn -B sonar:sonar -Dsonar.projectKey=devops-api -Dsonar.projectName=devops-api'
+                }
+            }
+        }
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
         stage('Docker Build') {
             steps {
                 sh 'docker build -t $IMAGE:$BUILD_NUMBER -t $IMAGE:latest .'
