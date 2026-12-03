@@ -34,3 +34,4 @@ build/
 .env
 k8s/01-secret.yaml
 k8s/01-secret.yaml
+k8s/01-secret.yaml
